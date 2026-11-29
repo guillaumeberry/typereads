@@ -5,9 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Read About Type · Admin</title>
+    <style>
+      /* "New from ISBN" (ADR-015): Sveltia has no option for custom links, so this sits
+         over it, bottom left, on every admin screen. */
+      /* No underline, unless Sveltia's "Underline links" setting is on (its rule wins then,
+         which is right). */
+      a.isbn-link {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        z-index: 2147483000;
+        padding: 8px 14px;
+        font:
+          500 13px/1.2 system-ui,
+          sans-serif;
+        color: #fff;
+        background: #1a1a1a;
+        border: 1px solid rgb(255 255 255 / 0.4); /* visible on Sveltia's dark theme too */
+        border-radius: 999px;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+        text-decoration: none;
+      }
+      a.isbn-link:hover {
+        background: #000;
+        text-decoration: none;
+      }
+      a.isbn-link:focus-visible {
+        outline: 2px solid #1a1a1a;
+        outline-offset: 2px;
+      }
+    </style>
   </head>
   <body>
     <!-- Sveltia CMS, pinned: it releases almost daily, so bump it deliberately. -->
     <script src="https://unpkg.com/@sveltia/cms@0.258.1/dist/sveltia-cms.js"></script>
+    <a class="isbn-link" href="/admin/isbn">New from ISBN</a>
   </body>
 </html>
