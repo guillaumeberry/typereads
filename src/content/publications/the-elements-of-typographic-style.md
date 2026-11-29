@@ -40,5 +40,6 @@ year: 1992
 availability: unknown
 isbn: '9780881791105'
 pages: 254
+cover: ./covers/the-elements-of-typographic-style.webp
 addedAt: 2026-11-29
 ---
