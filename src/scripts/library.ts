@@ -7,6 +7,7 @@ import {
   activeFilterCount,
   computeCounts,
   computeVisible,
+  DEFAULT_SORT,
   emptyState,
   MULTI,
   parseState,
@@ -138,7 +139,7 @@ export function init(root: HTMLElement, animate: Animate = instant) {
       state[g] = new Set(fd.getAll(g).map(String).filter(Boolean));
     }
     state.date = String(fd.get('date') ?? '');
-    state.sort = (fd.get('sort') as State['sort']) ?? 'added';
+    state.sort = (fd.get('sort') as State['sort']) ?? DEFAULT_SORT;
   }
 
   function commit(
@@ -355,8 +356,12 @@ export function init(root: HTMLElement, animate: Animate = instant) {
     { signal },
   );
 
-  // First render from the URL (no history entry).
-  commit('none');
+  // First render from the URL (no history entry), without animation: the cards are
+  // only put in the URL's order and filter. Animating it (a Flip) while the page comes
+  // back from a publication moved and scaled the tile the transition flies the cover
+  // to (with any sort other than the server's "Recent first").
+  syncControls();
+  render();
   return destroy;
 }
 
