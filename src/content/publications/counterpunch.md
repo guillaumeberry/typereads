@@ -16,7 +16,7 @@ availability: out-of-print
 isbn: '9780907259428'
 pages: 200
 cover: ./covers/counterpunch.webp
-color: '#112649'
+color: '#071a3a'
 addedAt: 2026-11-29
 ---
 
