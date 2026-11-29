@@ -350,6 +350,7 @@ collections:
   - name: publications
     label: Publications
     label_singular: Publication
+    description: 'New from an ISBN: typereads.xyz/admin/isbn fills title, authors, publisher, year, pages and language for you.'
     folder: src/content/publications
     extension: md
     format: frontmatter

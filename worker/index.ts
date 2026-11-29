@@ -10,10 +10,11 @@
 //
 // Secrets (Cloudflare dashboard → typereads → Settings → Variables and Secrets, or
 // .dev.vars locally, never in this repo): TURNSTILE_SECRET, GITHUB_TOKEN, RESEND_API_KEY,
-// NOTIFY_TO. Email goes through Resend's HTTP API (free tier; typereads.xyz is verified
+// NOTIFY_TO, and optionally GOOGLE_BOOKS_KEY (ISBN lookup). Email goes through Resend's HTTP API (free tier; typereads.xyz is verified
 // there with records on the `send` subdomain, so the Gandi mailbox and MX are untouched).
 // DRY_RUN=1 (local testing only) skips GitHub and email and returns the file instead.
 import { MAX_BODY_BYTES, parseSubmission, randomId, type Errors } from '../src/lib/submission';
+import { isbnLookup, type ExecutionContextLike, type IsbnEnv } from './isbn';
 
 interface Fetcher {
   fetch(input: Request | string): Promise<Response>;
@@ -21,7 +22,7 @@ interface Fetcher {
 interface RateLimit {
   limit(o: { key: string }): Promise<{ success: boolean }>;
 }
-interface Env {
+interface Env extends IsbnEnv {
   ASSETS: Fetcher;
   SUBMIT_LIMIT?: RateLimit;
   TURNSTILE_SECRET?: string;
@@ -46,9 +47,11 @@ class Fail extends Error {
 const fail = (status: number, form: string) => new Fail(status, { form });
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx?: ExecutionContextLike): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/submit') return submit(req, env);
+    // GET /api/isbn/<isbn>: the admin's "New from ISBN" lookup (worker/isbn.ts).
+    if (url.pathname.startsWith('/api/isbn/')) return isbnLookup(req, env, ctx);
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     return env.ASSETS.fetch(req);
   },

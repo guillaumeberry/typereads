@@ -5,3 +5,6 @@ spike/
 package-lock.json
 # Content is written by the CMS; don't reformat it
 src/content/
+
+# Real catalogue responses for the ISBN lookup tests: kept byte for byte.
+src/lib/__fixtures__/

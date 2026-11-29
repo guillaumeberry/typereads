@@ -1,0 +1,150 @@
+<!doctype html>
+<!--
+  "New from ISBN" (ADR-015): look an ISBN up in public catalogues (/api/isbn/…, the site's
+  Worker), check what was found, then open a new Publication in the CMS with those fields
+  filled (Sveltia's dynamic default values). Nothing is saved until you save it in the CMS.
+  No cover: upload it there. Script in isbn.js (the admin's CSP allows no inline script).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>New publication from an ISBN — Read About Type admin</title>
+    <link rel="icon" href="/favicon-light.png" type="image/png" />
+    <style>
+      :root {
+        --bg: #e7e8ef;
+        --surface: #fff;
+        --fg: #1a1a1a;
+        --muted: #5c5c66;
+        --danger: #b3261e;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: var(--fg);
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 32px;
+        background: var(--surface);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      form {
+        display: flex;
+        gap: 8px;
+        margin: 24px 0;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        height: 44px;
+        padding: 0 12px;
+        font: inherit;
+        border: 1px solid var(--fg);
+        border-radius: 0;
+      }
+      button,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        height: 44px;
+        padding: 0 16px;
+        font: inherit;
+        color: var(--surface);
+        background: var(--fg);
+        border: 0;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: progress;
+      }
+      :focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 2px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 8px 16px;
+        margin: 0 0 24px;
+        padding: 16px 0;
+        border-block: 1px solid var(--fg);
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .error {
+        color: var(--danger);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <script type="module" src="/admin/isbn.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>New publication from an ISBN</h1>
+      <p class="muted">
+        Looks the ISBN up in Open Library, the BnF and the DNB (and Google Books when its key is
+        set), then opens a new publication in the CMS with what was found. Check every field there,
+        add the cover, and save.
+      </p>
+
+      <form data-form>
+        <input
+          id="isbn"
+          name="isbn"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="ISBN, e.g. 978-3-87439-909-8"
+          aria-label="ISBN"
+          required
+          autofocus
+        />
+        <button type="submit" data-submit>Look up</button>
+      </form>
+
+      <p role="status" aria-live="polite" data-status></p>
+
+      <section data-result hidden>
+        <dl data-fields></dl>
+        <div class="actions">
+          <a class="button" data-open href="/admin/">Create the publication in the CMS</a>
+          <a href="/admin/">Back to the admin</a>
+        </div>
+      </section>
+
+      <noscript><p class="error">This page needs JavaScript.</p></noscript>
+    </main>
+  </body>
+</html>
