@@ -28,4 +28,4 @@ color: '#5a5858'
 addedAt: 2026-11-21
 ---
 
-_Graphic Languages_ is a vibrant visual journey and guide through the world’s most influential writing systems—brought to life by Oliver Häusle in collaboration with leading international type designers and script experts. At its heart lies the unique visual DNA of each script: its striking forms, cultural significance, and enduring power as a cornerstone of human communication. With a bold focus on design, _Graphic Languages_ is an inspiring introduction and celebration of of the incredible diversity of global writing systems.
+Graphic Languages is a vibrant visual journey and guide through the world’s most influential writing systems—brought to life by Oliver Häusle in collaboration with leading international type designers and script experts. At its heart lies the unique visual DNA of each script: its striking forms, cultural significance, and enduring power as a cornerstone of human communication. With a bold focus on design, Graphic Languages is an inspiring introduction and celebration of of the incredible diversity of global writing systems.

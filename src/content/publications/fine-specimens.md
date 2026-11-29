@@ -27,12 +27,11 @@ color: '#777303'
 addedAt: 2026-11-22
 ---
 
-With carefully selected type specimens and striking layouts, this book celebrates the versatility and impact of contemporary typography. Accompanied by insightful essays from renowned designers and writers, _Fine Specimens_ portrays the vital role of typography in today’s design landscape.
+With carefully selected type specimens and striking layouts, this book celebrates the versatility and impact of contemporary typography. Accompanied by insightful essays from renowned designers and writers, Fine Specimens portrays the vital role of typography in today’s design landscape.
 
 Inside, you’ll find:
+Exceptional type specimens from the most influential type foundries around the world
+Thoughtful essays on typography’s role in branding, editorial design, and digital interfaces
+Visually stunning examples of type in action, demonstrating the power of well-crafted fonts
 
-- Exceptional type specimens from the most influential type foundries around the world
-- Thoughtful essays on typography’s role in branding, editorial design, and digital interfaces
-- Visually stunning examples of type in action, demonstrating the power of well-crafted fonts
-
-More than just a type specimen book, _Fine Specimens_ is a celebration of typography as an art form—an essential addition to any designer’s library.
+More than just a type specimen book, Fine Specimens is a celebration of typography as an art form—an essential addition to any designer’s library.

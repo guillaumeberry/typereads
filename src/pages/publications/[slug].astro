@@ -3,7 +3,6 @@
 // title, type and cover on the publication's colour, then the details on white.
 // Only published entries get a page.
 import { getImage } from 'astro:assets';
-import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import Icon from '../../components/Icon.astro';
@@ -15,6 +14,7 @@ import {
   isoDate,
   languageName,
   scriptLabel,
+  textBlocks,
   typeLabel,
 } from '../../lib/format';
 import { getPublished, type Publication } from '../../lib/publications';
@@ -29,7 +29,6 @@ export async function getStaticPaths() {
 
 const { pub } = Astro.props as { pub: Publication };
 const d = pub.data;
-const { Content } = await render(pub);
 const bg = bgColor(d.color);
 const tc = textColorFor(bg);
 
@@ -62,9 +61,6 @@ const rows: Row[] = [
   hasEditions
     ? { label: 'Editions', value: releases.map(releaseLine), lines: true }
     : { label: 'Publication date', value: dateLabel(d.year, d.date) },
-  ...(!hasEditions && d.issues.length
-    ? [{ label: label('Issue', d.issues.length), value: releases.map(releaseLine), lines: true }]
-    : []),
   { label: label('Script', d.scripts.length), value: d.scripts.map(scriptLabel) },
   { label: 'Availability', value: availabilityLabel(d.availability) },
   { label: 'Pages', value: d.pages ? String(d.pages) : undefined },
@@ -86,7 +82,17 @@ const links = [
   { label: 'Buy', href: d.links?.buy },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 const [primary, ...secondary] = links;
-const hasBody = Boolean(pub.body?.trim());
+// The description is plain text (ADR-016): paragraphs and line breaks, no formatting.
+const paragraphs = textBlocks(pub.body);
+// A magazine's issues come after the description, newest first.
+const issuesRow: Row | undefined =
+  !hasEditions && d.issues.length
+    ? {
+        label: label('Issue', d.issues.length),
+        value: [...releases].reverse().map(releaseLine),
+        lines: true,
+      }
+    : undefined;
 
 // Social preview and structured data.
 const og = cover ? await getImage({ src: cover, width: 1200, format: 'jpeg' }) : undefined;
@@ -219,11 +225,30 @@ const description = pub.body?.trim() ? summarize(pub.body) : undefined;
               </dd>
             </div>
           ))}
-          {hasBody && (
+          {paragraphs.length > 0 && (
             <div class="row stacked">
               <dt class="t-caption">Description</dt>
               <dd class="t-paragraph prose">
-                <Content />
+                {paragraphs.map((lines) => (
+                  <p>
+                    {lines.map((line, i) => (
+                      <>
+                        {i > 0 && <br />}
+                        {line}
+                      </>
+                    ))}
+                  </p>
+                ))}
+              </dd>
+            </div>
+          )}
+          {issuesRow && (
+            <div class="row">
+              <dt class="t-caption">{issuesRow.label}</dt>
+              <dd class="t-paragraph">
+                {(issuesRow.value as string[]).map((v) => (
+                  <span class="line">{v}</span>
+                ))}
               </dd>
             </div>
           )}

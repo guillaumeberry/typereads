@@ -22,7 +22,7 @@ addedAt: 2026-11-29
 
 Typography is still dominated by letterforms from the first hundred years of European printing. What were the processes and attitudes that lie behind these forms? Fred Smeijers is a type designer who learnt to design and cut punches: the key instruments with which metal type is made. This book is a work of practical history, with much contemporary relevance.
 
-_Counterpunch_ opens with some basic questions: just what – in any age – is type? How does it differ from what we call writing? How to evaluate type? The historical discussion then begins with a look at the attitudes to letters of the Italian humanists in the fifteenth century. Their abstract ideals are contrasted with the material realities of production. These realities are also set against the idealism of historians.
+Counterpunch opens with some basic questions: just what – in any age – is type? How does it differ from what we call writing? How to evaluate type? The historical discussion then begins with a look at the attitudes to letters of the Italian humanists in the fifteenth century. Their abstract ideals are contrasted with the material realities of production. These realities are also set against the idealism of historians.
 
 Two approaches are distinguished: one that uses a set of counterpunches to make the punches, and one that engraves each punch freshly. Smeijers sees the counterpunch as an essential aid. It ensures regularity of form, repeatability, speed in production – in fact it gives a system of design, which will always be applicable to roman letterforms.
 

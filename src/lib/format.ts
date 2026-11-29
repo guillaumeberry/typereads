@@ -34,3 +34,21 @@ export const dateLabel = (year: number, date?: Date) =>
 /** For JSON-LD `datePublished`: the full date when the month is known, else the year. */
 export const isoDate = (year: number, date?: Date) =>
   monthKnown(date) ? date.toISOString().slice(0, 10) : String(year);
+
+/**
+ * A plain-text description (no formatting, ADR-016) as paragraphs of lines: a blank
+ * line starts a paragraph, a single line break is kept as one. Rendered as text, so
+ * `*` or `_` show as typed.
+ */
+export const textBlocks = (body = ''): string[][] =>
+  body
+    .replace(/\r\n?/g, '\n')
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) =>
+      p
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean),
+    )
+    .filter((p) => p.length > 0);

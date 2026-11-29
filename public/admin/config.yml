@@ -344,9 +344,9 @@ collections:
       - {
           name: body,
           label: Description,
-          widget: markdown,
+          widget: text,
           required: false,
-          buttons: [bold, italic, link, bulleted-list, numbered-list],
+          hint: 'Plain text, no formatting. A blank line starts a new paragraph.',
         }
 
   - name: publications
