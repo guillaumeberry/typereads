@@ -14,6 +14,12 @@ backend:
 media_folder: public/uploads
 public_folder: /uploads
 
+# Entry slugs = file names = URLs (/publications/<slug>): made from the title, ASCII only,
+# accents removed, lowercase, words joined by hyphens ("À bâtons rompus" → a-batons-rompus).
+slug:
+  encoding: ascii
+  clean_accents: true
+
 # Uploads: clean filenames ("New East Asian Type.png" → new-east-asian-type.webp)
 # and covers resized to at most 2048 px and saved as WebP before they are committed.
 # The site makes its own AVIF/WebP sizes from this file, so 2048 px is plenty.
@@ -47,7 +53,8 @@ collections:
     filter: { field: status, value: submitted }
     create: false
     identifier_field: title
-    slug: '{{fields.slug}}'
+    # Submissions arrive with their file name; it isn't changed here.
+    slug: { template: '{{slug}}', editable: false }
     media_folder: covers
     public_folder: ./covers
     summary: '{{title}} · {{year}}'
@@ -61,11 +68,6 @@ collections:
           hint: 'The original title, in its own script.',
         }
       - { name: subtitle, label: Subtitle, widget: string, required: false }
-      - name: slug
-        label: URL slug
-        widget: string
-        hint: 'Lowercase ASCII, words joined by hyphens. Becomes /publications/<slug>. Romanise non-Latin titles.'
-        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens only']
       - name: status
         label: Status
         widget: select
@@ -356,7 +358,14 @@ collections:
     format: frontmatter
     create: true
     identifier_field: title
-    slug: '{{fields.slug}}'
+    # The slug (file name, URL) is filled from the title as you type it, and can be edited
+    # while the entry is new (romanise a non-Latin title, shorten a long one); once saved
+    # it's locked, so URLs never change.
+    slug:
+      template: '{{slug}}'
+      editable: [create]
+      hint: 'Becomes /publications/<slug>. Made from the title; edit it now if needed (romanise non-Latin titles). It can’t be changed after saving.'
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens only']
     media_folder: covers
     public_folder: ./covers
     summary: '{{title}} · {{year}} · {{status}}'

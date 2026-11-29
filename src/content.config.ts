@@ -48,9 +48,9 @@ function fillSubmitted(v: unknown): unknown {
 }
 
 const publications = defineCollection({
-  // Entry ids come from the file name, not the `slug` field: with the default, two
-  // files sharing a slug collapse into one (only a warning). getPublished() then
-  // fails the build on a duplicate slug.
+  // Entry ids come from the file name, and the file name is the slug (the CMS makes it
+  // from the title). Older entries also carry a `slug` field; getPublished() fails the
+  // build if it differs from the file name.
   loader: glob({
     base: './src/content/publications',
     pattern: '*.md',
@@ -62,7 +62,8 @@ const publications = defineCollection({
       z.object({
         title: z.string().min(1),
         subtitle: opt(z.string()),
-        slug,
+        // Optional: the slug is the file name (getPublished). Kept for older entries.
+        slug: opt(slug),
         status: z.enum(STATUSES),
         type: z.enum(keysOf(TYPES)),
         authors: z.array(z.string().min(1)).min(1),
